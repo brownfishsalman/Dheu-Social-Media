@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+/* Manual dark mode: <html class="dark">. System preference is applied by the
+   inline script in layout.tsx when the user hasn't chosen. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------ */
+/* Design tokens                                                        */
+/* ------------------------------------------------------------------ */
+/* Palette sampled from the Dheu logo: navy #00273D, teal #1589A5,
+   aqua #BDDEE6, slate-teal #518392, deep teal #0E5368, cream #F2EFEB. */
+/* Light ("Paper"): a warm off-white from the logo cream, with no pure white
+   and navy text softened toward slate, so it's easier on the eyes. Same
+   values as the Android app. */
+:root {
+  --canvas: #ede9e3; /* page background */
+  --surface: #f7f5f1; /* cards, bars */
+  --surface-2: #e8e3db; /* subtle fills, inputs */
+  --line: #ddd6cc; /* borders */
+  --ink: #1e2b33; /* primary text */
+  --ink-muted: #5f6b70; /* secondary text */
+  --ink-faint: #948f86; /* placeholders, timestamps */
+  --wordmark: #00273d; /* logo navy */
+
+  --brand: #13809a; /* logo teal, a shade deeper for white text on it */
+  --brand-strong: #0e5368;
+  --brand-soft: #d6e8ea;
+  --brand-ink: #ffffff;
+  --wave-a: #2ba3bf; /* gradient: bright teal */
+  --wave-b: #194158; /* gradient: deep blue */
+
+  --danger: #b8322f;
+  --danger-soft: #f8e6e2;
+  --like: #e5484d;
+
+  --radius: 14px;
+  --shadow: 0 1px 2px rgb(60 45 30 / 0.06), 0 6px 20px -8px rgb(60 45 30 / 0.14);
+}
+
+/* Dark: a soft, faintly cool black (easier on the eyes than navy or pure
+   black) with the same teal accents. Same values as the Android app. */
+.dark {
+  --canvas: #0a0c0e;
+  --surface: #0f1215;
+  --surface-2: #1e2327;
+  --line: #262c31;
+  --ink: #e6ecef;
+  --ink-muted: #9aa6ae;
+  --ink-faint: #6e7a82;
+  --wordmark: #f2efeb;
+
+  --brand: #2ba3bf;
+  --brand-strong: #5fc3d8;
+  --brand-soft: #12313b;
+  --brand-ink: #03202e;
+  --wave-a: #bddee6; /* gradient: aqua */
+  --wave-b: #1589a5; /* gradient: teal */
+
+  --danger: #f28b8b;
+  --danger-soft: #3d1a1d;
+  --like: #f06b70;
+
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -10px rgb(0 0 0 / 0.6);
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-wordmark: var(--wordmark);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-ink: var(--brand-ink);
+  --color-wave-a: var(--wave-a);
+  --color-wave-b: var(--wave-b);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-like: var(--like);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-outfit), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: var(--radius);
+  --shadow-card: var(--shadow);
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                 */
+/* ------------------------------------------------------------------ */
+html {
+  color-scheme: light;
+  -webkit-tap-highlight-color: transparent;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  overscroll-behavior-y: none;
+}
+
+/* Safe-area padding helpers for phones with notches / home bars */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Brand gradient text (the "Dheu" wordmark) */
+.text-wave {
+  background: linear-gradient(100deg, var(--wave-a), var(--wave-b));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.bg-wave {
+  background: linear-gradient(135deg, var(--wave-a), var(--wave-b));
+}
+
+/* Story ring: unseen = gradient, seen = flat grey */
+.ring-story {
+  background: conic-gradient(from 210deg, var(--wave-a), var(--wave-b), var(--wave-a));
+}
+.ring-story-seen {
+  background: var(--line);
+}
+/* Close friends: a green ring and badge, as on Instagram (0024) */
+.ring-close {
+  background: #1fb35a;
+}
+.bg-close {
+  background: #1fb35a;
+}
+
+/* Hide scrollbars on horizontal strips (story bar) */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Smooth image fade-in */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.animate-fade-in {
+  animation: fade-in 200ms ease-out both;
+}
+
+/* Reusable form controls (registered as utilities so they can be @apply'd) */
+@utility input {
+  @apply w-full rounded-xl border border-line bg-surface-2 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-ink-faint outline-none transition focus:border-brand focus:bg-surface focus:ring-2 focus:ring-brand/25;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[15px] font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply btn bg-brand text-brand-ink hover:bg-brand-strong;
+}
+@utility btn-secondary {
+  @apply btn border border-line bg-surface text-ink hover:bg-surface-2;
+}
+@utility btn-ghost {
+  @apply btn text-ink-muted hover:bg-surface-2 hover:text-ink;
+}
+@utility btn-danger {
+  @apply btn bg-danger-soft text-danger hover:brightness-95;
+}
+@utility card {
+  @apply rounded-card border border-line bg-surface;
+}
