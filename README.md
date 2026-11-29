@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/screenshots/hero.png" alt="Dheu" width="100%" />
+  <img src="docs/screenshots/hero.png" alt="Dheu's feed, Find friends and a chat on a phone" width="100%" />
 </p>
 
 # Dheu
@@ -22,13 +22,17 @@ Live site: [dheu-beige.vercel.app](https://dheu-beige.vercel.app)
 ## Screenshots
 
 <p align="center">
-  <img src="docs/screenshots/feed.png" width="24%" alt="Feed" />
-  <img src="docs/screenshots/story.png" width="24%" alt="Story" />
-  <img src="docs/screenshots/chat.png" width="24%" alt="Chat" />
-  <img src="docs/screenshots/profile.png" width="24%" alt="Profile" />
+  <img src="docs/screenshots/story.png" width="32%" alt="A story" />
+  <img src="docs/screenshots/match.png" width="32%" alt="A match in Find friends" />
+  <img src="docs/screenshots/post.png" width="32%" alt="A post with comments and replies" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/messages.png" width="32%" alt="Messages with notes" />
+  <img src="docs/screenshots/profile.png" width="32%" alt="A profile with highlights" />
+  <img src="docs/screenshots/activity.png" width="32%" alt="Activity" />
 </p>
 
-<sub>Demo accounts and stock photos.</sub>
+<sub>The website in dark mode on a phone. Demo accounts with illustrated photos.</sub>
 
 ## Built with
 
