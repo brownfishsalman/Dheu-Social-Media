@@ -74,8 +74,8 @@ Build, sign with `apksigner` from the SDK's `build-tools` folder (it asks for th
 
 ```bash
 ./gradlew assembleRelease
-apksigner sign --ks dheu-release.jks --ks-key-alias dheu --out Dheu-0.3.0.apk app/build/outputs/apk/release/app-release-unsigned.apk
-apksigner verify --print-certs Dheu-0.3.0.apk
+apksigner sign --ks dheu-release.jks --ks-key-alias dheu --out Dheu-1.0.1.apk app/build/outputs/apk/release/app-release-unsigned.apk
+apksigner verify --print-certs Dheu-1.0.1.apk
 ```
 
 Raise `versionCode` and `versionName` in `app/build.gradle.kts` before each release. Google Play takes an app bundle (`./gradlew bundleRelease`) rather than an APK; with Play App Signing, the key above becomes your upload key.
